@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    container_name: db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: monuser
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: courses
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monuser -d courses"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: ghcr.io/oualidsiourisse-hub/courses-api:2.0
+    container_name: courses-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=courses user=monuser password=secret"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
