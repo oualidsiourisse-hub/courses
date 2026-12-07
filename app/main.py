@@ -17,6 +17,10 @@ DATABASE_URL = os.environ["DATABASE_URL"]
 async def health():
     return {"status": "ok"}
 
+@app.get("/version")
+async def get_version():
+    return {"version": "3.0"}
+
 @app.get("/items")
 async def list_items():
     with psycopg.connect(DATABASE_URL) as conn:
