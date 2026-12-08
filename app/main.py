@@ -19,7 +19,7 @@ async def health():
 
 @app.get("/version")
 async def get_version():
-    return {"version": "3.0"}
+    return {"version": "3.1"}
 
 @app.get("/items")
 async def list_items():
