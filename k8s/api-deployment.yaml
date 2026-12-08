@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/oualidsiourisse-hub/courses-api:ab43e5053a8baff01a06e8854bfc63172e512714
+          image: ghcr.io/oualidsiourisse-hub/courses-api:f84557b9c86de139cb511fe4d4e71445c017a4ed
           ports:
             - containerPort: 8000
           env:
