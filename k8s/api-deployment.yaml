@@ -13,6 +13,8 @@ spec:
       labels:
         app: api
     spec:
+      imagePullSecrets:
+        - name: ghcr-pull
       containers:
         - name: api
           image: ghcr.io/oualidsiourisse-hub/courses-api:f84557b9c86de139cb511fe4d4e71445c017a4ed
