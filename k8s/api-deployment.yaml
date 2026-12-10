@@ -26,3 +26,10 @@ spec:
                 secretKeyRef:
                   name: db-credentials
                   key: DATABASE_URL
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
