@@ -67,6 +67,7 @@ Après chaque `git push`, le workflow ajoute un commit (`ci: déploie ...`). Il 
 
 Créer un docker-compose, un Dockerfile avec des dépendances, créer et déployer avec un Deployment, créer un Service, un volume, un workflow, et l'importance d'avoir un volume pour ne pas perdre ses données. Avec ArgoCD, c'est Git qui commande le cluster : on modifie un fichier, on pousse, et le cluster suit.
 
+
 ## Ce qui reste à améliorer
 
 - un Secret chiffré (Sealed Secrets), pour mettre `db-credentials` et `ghcr-pull` dans Git
