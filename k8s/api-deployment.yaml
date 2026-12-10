@@ -17,7 +17,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: api
-          image: ghcr.io/oualidsiourisse-hub/courses-api:26efc32884b9ac33e668d956b5bd44faae5945d5
+          image: ghcr.io/oualidsiourisse-hub/courses-api:7a4893588848c0bcc493cd19c862f8a095a9fa31
           ports:
             - containerPort: 8000
           env:
