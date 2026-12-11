@@ -1,0 +1,14 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: ghcr-pull
+  namespace: courses
+spec:
+  encryptedData:
+    .dockerconfigjson: AgBUQBDOS8+5rA2fMLV8TGA2GW6A0+1BguCYJ1eMCFaQNpmDObPLnQs+Y0V1SjF9iYlvO+rOFeC1OATWZDoxGf+rFUieYmJjSCRH1oEkBwfewOqGAUVeRlfyE6/sVURjXWhu4uIIRU1qf0V8AGnbKUgulXSjoH+ETt40drf3N7WNTDE+9HY8RmB7VvvFq8MTblC/Mhqelf/ThAC078jdD3tvw+IYCmRyCvGa7hSalzaAJOKCqnlchqka4AXNBv9zVSbVExjaCi3hv4yxsewlU1N/VQnTqxhaL/ph9F358PyU3PHZDEwb8DThU9VZC92m3Az2775sxnFBPhHMX1lnVkUWrCIgo4Pwve40CCdjjhg2XrFvAH4899Dx7bM8+92yJpXo4zGud4Rpj55i+t66Q5bribgS0ErWnveFFSLeowvvWMTDjGVmum4wF9DaF/lBwOajO54+d+WyiYauddyKTXq6/f86SM0/qzOV8L5dwoO9JJqdiPNRX3Qx1ZWFk/47GW9LtGu2O80mBb6DXmnFL3kKxeB5wBD5VV2YGb+9t4WNYqrXBeiQriN6K4H5G2K1T9BgoHotAm8R+gEb55rDrGbk3BDCkjR6kEJ7LoLBkdnLI9OdqIKknDeAbyJ38g+tOicQh+538kYpch7V7Rg7rdeTJq3RavPTKKZkimChT+zwx3X/U1S+i4RdUTykcS7iThgeaMApVO++VuydeGGnpbNQxu6/aXkBHQYOP/u1UFO6w0Py6tRJiF68JOGtfr86RCp/Sysd074vyLnfVJeJj7OPxkFV6cRDv0I1zP83FAWwN17608OJj2mZk1y5acvcF452r6SOGQGWyaeaux+E/aaQKqLD0Zb2p2Ar6QcgP8gVQptRP7RSY3Azd8FcRbOIxwYeloVB0H+x1b5PkgSl6JeWYzO2GMzYz5GpLpyfBg/drqXEcMjXWkVToX3uFe/WENcVtqsJQn7fmQ==
+  template:
+    metadata:
+      name: ghcr-pull
+      namespace: courses
+    type: kubernetes.io/dockerconfigjson
