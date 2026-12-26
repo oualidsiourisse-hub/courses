@@ -2,4 +2,3 @@ fastapi
 uvicorn
 psycopg[binary]
 prometheus-fastapi-instrumentator
-urllib3==2.8.0
