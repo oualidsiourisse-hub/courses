@@ -15,6 +15,10 @@ spec:
     spec:
       imagePullSecrets:
         - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: api
           image: ghcr.io/oualidsiourisse-hub/courses-api:7a4893588848c0bcc493cd19c862f8a095a9fa31
@@ -33,3 +37,11 @@ spec:
             limits:
               cpu: "200m"
               memory: "128Mi"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL

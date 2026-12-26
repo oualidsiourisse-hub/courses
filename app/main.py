@@ -3,6 +3,7 @@ import psycopg
 import os
 from fastapi import FastAPI
 from pydantic import BaseModel
+from prometheus_fastapi_instrumentator import Instrumentator
 
 logger = logging.getLogger(__name__)
 
@@ -10,6 +11,7 @@ class Item(BaseModel):
     name: str
 
 app = FastAPI()
+Instrumentator().instrument(app).expose(app)
 
 DATABASE_URL = os.environ["DATABASE_URL"]
 

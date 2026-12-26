@@ -5,6 +5,11 @@ on:
       - main
     paths:
       - app/**
+  pull_request:
+    branches:
+      - main
+    paths:
+      - app/**
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,17 +18,28 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v4
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./app
+          load: true
+          tags: courses-api:scan
+      - name: Scanner l'image avec Trivy
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.76.2 image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 courses-api:scan
       - uses: docker/login-action@v3
+        if: github.event_name == 'push'
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v6
+        if: github.event_name == 'push'
         with:
           context: ./app
           push: true
           tags: ghcr.io/${{ github.actor }}/courses-api:${{ github.sha }}
       - name: Mettre à jour le tag dans k8s
+        if: github.event_name == 'push'
         run: |
           sed -i "s|courses-api:.*|courses-api:${{ github.sha }}|" k8s/api-deployment.yaml
           git config user.name "github-actions"
